@@ -1,27 +1,50 @@
-# RandomCard
+# Random User Profile
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 12.2.7.
+**An Angular app that fetches a random person from the [randomuser.me](https://randomuser.me) API and shows them as a profile card.**
 
-## Development server
+![Angular](https://img.shields.io/badge/Angular_12-DD0031?logo=angular&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![RxJS](https://img.shields.io/badge/RxJS-B7178C?logo=reactivex&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?logo=bootstrap&logoColor=white)
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+**[Live demo](https://randomuserprofile.netlify.app/)**
 
-## Code scaffolding
+<!-- Add a screenshot here once you have one, e.g. ![Profile card](docs/screenshot.png) -->
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Features
 
-## Build
+- Profile card with name, email, phone, state, country and registration date
+- Button to load another random profile
+- Error toast if the API call fails (ngx-toastr)
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## How it works
 
-## Running unit tests
+```mermaid
+flowchart LR
+    A["AppComponent"] -->|"getUser()"| S["UserService<br/>HttpClient"]
+    S -->|"GET"| API["randomuser.me/api"]
+    A -->|"user"| C["CardComponent<br/>profile card"]
+    C -->|"nextProfile event"| A
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+`UserService` wraps the HTTP call. `AppComponent` subscribes to it and passes the result to `CardComponent` through an `@Input`. The card sends a `nextProfile` event back up through an `@Output` when you ask for another person.
 
-## Running end-to-end tests
+## Getting started
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+Angular 12 builds best on Node 14 or 16.
 
-## Further help
+```bash
+git clone https://github.com/koolgokul22/RandomUserProfile.git
+cd RandomUserProfile
+npm install
+npm start                       # http://localhost:4200
+```
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+## Project structure
+
+```
+src/app/
+  app.component.ts          loads a user, handles errors
+  services/user.service.ts  randomuser.me API call
+  card/                     profile card component
+```
